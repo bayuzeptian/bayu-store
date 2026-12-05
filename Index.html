@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07070f">
+    <title>Hadiahku — Top Up Game Cyber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="grid-floor" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true"></div>
+
+    <div class="app">
+        <nav class="nav" aria-label="Menu utama">
+            <ul>
+                <li>
+                    <a href="#home" data-nav="home" aria-current="page">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z" />
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#transaksi" data-nav="transaksi">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2l-.9-2H1z" />
+                        </svg>
+                        <span>Transaksi</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#promo" data-nav="promo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M3 6h18a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V7a1 1 0 0 1 1-1zM8.5 9a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM15.5 12.4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM7.6 15.6 15.8 8l.8.8-8.2 7.6z" />
+                        </svg>
+                        <span>Promo</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#hadiahku" data-nav="hadiahku">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20 7h-2.2A3 3 0 0 0 12 5.3 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h8V7h2v4h8V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-.9V7H9zm6 0h-1v-.9A1 1 0 1 1 15 7zM4 13v7a1 1 0 0 0 1 1h6v-8H4zm9 0v8h6a1 1 0 0 0 1-1v-7h-7z" />
+                        </svg>
+                        <span>Hadiahku</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <header class="top">
+            <a class="brand" href="#home" aria-label="Hadiahku, ke beranda">
+                <span class="brand-mark" aria-hidden="true">◢</span>
+                <span class="glitch" data-text="HADIAHKU">HADIAHKU</span>
+            </a>
+            <div class="search" role="search">
+                <label class="sr-only" for="cari">Cari game atau nomor invoice</label>
+                <input id="cari" type="search" placeholder="Cari game atau invoice…" autocomplete="off">
+                <div class="results" id="hasil" hidden></div>
+            </div>
+            <button class="icon-btn" id="aksen" type="button" aria-label="Ganti warna neon" title="Ganti warna neon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.7-9-7.7zM7 12a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 7 12zm3-4a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 10 8zm5 0a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 15 8z" />
+                </svg>
+            </button>
+            <button class="btn btn-sm" type="button" id="masuk">Masuk</button>
+        </header>
+
+        <main id="main" tabindex="-1">
+
+            <!-- ============ HOME ============ -->
+            <div class="view" id="view-home">
+                <section class="hero" aria-labelledby="hero-title">
+                    <p class="eyebrow">// top up game instan</p>
+                    <h1 id="hero-title">Isi ulang <em>game</em> favoritmu, <em>tanpa ribet</em></h1>
+                    <p>Pilih game, masukkan ID, pilih nominal dan metode bayar. Kumpulkan poin di setiap pesanan lalu
+                        tukar jadi voucher.</p>
+                    <div class="hero-actions">
+                        <button class="btn" type="button" data-scroll="games">Mulai Top Up</button>
+                        <a class="btn btn-ghost" href="#promo">Lihat Promo</a>
+                    </div>
+                    <div class="hero-cd">
+                        <span>FLASH SALE BERAKHIR DALAM</span>
+                        <span class="cd js-flash-cd">--:--:--</span>
+                    </div>
+                </section>
+
+                <div class="marquee" aria-hidden="true">
+                    <div class="marquee-track">
+                        <span>MOBILE LEGENDS</span>
+                        <span>FREE FIRE</span>
+                        <span>ROBLOX</span>
+                        <span>HONOR OF KINGS</span>
+                        <span>QRIS &amp; E-WALLET</span>
+                        <span>POIN HADIAHKU</span>
+                        <span>VOUCHER DISKON</span>
+                        <span>FLASH SALE HARIAN</span>
+                        <span>MOBILE LEGENDS</span>
+                        <span>FREE FIRE</span>
+                        <span>ROBLOX</span>
+                        <span>HONOR OF KINGS</span>
+                        <span>QRIS &amp; E-WALLET</span>
+                        <span>POIN HADIAHKU</span><span>VOUCHER DISKON</span><span>FLASH
+                            SALE HARIAN</span>
+                    </div>
+                </div>
+
+                <section class="panel" id="games" aria-labelledby="judul-game">
+                    <div class="section-head">
+                        <h2 class="title" id="judul-game">Pilih Game</h2>
+                        <div class="chips" id="filter-game" role="group" aria-label="Filter kategori">
+                            <button class="chip-btn" type="button" data-cat="all" aria-pressed="true">Semua</button>
+                            <button class="chip-btn" type="button" data-cat="MOBA" aria-pressed="false">MOBA</button>
+                            <button class="chip-btn" type="button" data-cat="Battle Royale" aria-pressed="false">Battle
+                                Royale</button>
+                            <button class="chip-btn" type="button" data-cat="Sandbox"
+                                aria-pressed="false">Sandbox</button>
+                            <button class="chip-btn" type="button" data-cat="RPG" aria-pressed="false">RPG</button>
+                        </div>
+                    </div>
+                    <div class="game-grid" id="game-grid"></div>
+                    <p class="empty" id="game-empty" hidden>Game tidak ditemukan.</p>
+                </section>
+
+                <section class="panel" aria-labelledby="judul-recent">
+                    <div class="section-head">
+                        <h2 class="title" id="judul-recent">Transaksi Terakhir</h2>
+                        <a class="btn btn-ghost btn-sm" href="#transaksi">Semua</a>
+                    </div>
+                    <div id="recent"></div>
+                </section>
+
+                <section class="features" aria-label="Keunggulan">
+                    <div class="feature"><b>Proses cepat</b><span>Status pesanan diperbarui otomatis.</span></div>
+                    <div class="feature"><b>Banyak metode bayar</b><span>QRIS, e-wallet, virtual account,
+                            minimarket.</span></div>
+                    <div class="feature"><b>Poin &amp; voucher</b><span>Setiap pesanan berhasil menambah poin.</span>
+                    </div>
+                    <div class="feature"><b>Aman di HP</b><span>Tampilan nyaman portrait maupun landscape.</span></div>
+                </section>
+
+                <section class="panel" aria-labelledby="judul-cara">
+                    <h2 class="title" id="judul-cara" style="margin-bottom:1rem">Cara Top Up</h2>
+                    <ol class="how">
+                        <li><b>Pilih game</b><br><span class="sub">Tentukan game yang ingin diisi.</span></li>
+                        <li><b>Masukkan ID</b><br><span class="sub">Isi ID akun dengan benar lalu cek ID.</span></li>
+                        <li><b>Pilih nominal &amp; bayar</b><br><span class="sub">Pilih item, pakai voucher, pilih
+                                metode.</span></li>
+                        <li><b>Selesai</b><br><span class="sub">Pantau status di menu Transaksi.</span></li>
+                    </ol>
+                </section>
+
+                <section class="panel" aria-labelledby="judul-faq">
+                    <h2 class="title" id="judul-faq" style="margin-bottom:1rem">FAQ</h2>
+                    <details>
+                        <summary>Di mana saya menemukan ID akun game?</summary>
+                        <p>Biasanya ada di menu profil di dalam game. Mobile Legends memakai User ID dan Zone ID, Free
+                            Fire memakai UID, Roblox memakai username.</p>
+                    </details>
+                    <details>
+                        <summary>Apakah ID yang salah bisa dikembalikan?</summary>
+                        <p>Selalu periksa ID sebelum membayar. Pesanan ke ID yang salah umumnya tidak bisa dibatalkan
+                            setelah diproses.</p>
+                    </details>
+                    <details>
+                        <summary>Bagaimana cara kerja poin Hadiahku?</summary>
+                        <p>Setiap Rp1.000 dari pesanan yang berhasil memberi 1 poin. Poin bisa ditukar voucher di menu
+                            Hadiahku.</p>
+                    </details>
+                    <details>
+                        <summary>Berapa lama batas waktu pembayaran?</summary>
+                        <p>Invoice berlaku 15 menit. Setelah itu pesanan otomatis dibatalkan.</p>
+                    </details>
+                </section>
+            </div>
+
+            <!-- ============ TOP UP ============ -->
+            <div class="view" id="view-topup" hidden>
+                <div id="topup-root"></div>
+            </div>
+
+            <!-- ============ TRANSAKSI ============ -->
+            <div class="view" id="view-transaksi" hidden>
+                <section class="panel" aria-labelledby="judul-tx">
+                    <div class="section-head">
+                        <h2 class="title" id="judul-tx">Riwayat Transaksi</h2>
+                    </div>
+                    <form class="inline-form" id="form-invoice" autocomplete="off">
+                        <label class="sr-only" for="inv-input">Nomor invoice</label>
+                        <input id="inv-input" type="text" placeholder="Cek nomor invoice, mis. HKABC123"
+                            style="text-transform:uppercase">
+                        <button class="btn btn-ghost" type="submit">Cek Pesanan</button>
+                    </form>
+                </section>
+                <section class="panel" aria-label="Daftar transaksi">
+                    <div class="chips" id="tx-tabs" role="group" aria-label="Filter status" style="margin-bottom:1rem">
+                        <button class="chip-btn" type="button" data-st="all" aria-pressed="true">Semua</button>
+                        <button class="chip-btn" type="button" data-st="wait" aria-pressed="false">Menunggu</button>
+                        <button class="chip-btn" type="button" data-st="proc" aria-pressed="false">Diproses</button>
+                        <button class="chip-btn" type="button" data-st="ok" aria-pressed="false">Berhasil</button>
+                        <button class="chip-btn" type="button" data-st="bad" aria-pressed="false">Batal</button>
+                    </div>
+                    <div id="tx-list"></div>
+                </section>
+            </div>
+
+            <!-- ============ PROMO ============ -->
+            <div class="view" id="view-promo" hidden>
+                <section class="panel" aria-labelledby="judul-promo">
+                    <div class="section-head">
+                        <h2 class="title" id="judul-promo">Flash Sale</h2>
+                        <span class="cd js-flash-cd">--:--:--</span>
+                    </div>
+                    <p class="sub" style="margin-bottom:1rem">Diskon otomatis berlaku saat item dipilih di halaman top
+                        up.</p>
+                    <div class="promo-grid" id="promo-flash"></div>
+                    <p class="note" style="margin-top:1rem">*Harga dan diskon adalah contoh.</p>
+                </section>
+                <section class="panel" aria-labelledby="judul-voucher">
+                    <h2 class="title" id="judul-voucher" style="margin-bottom:1rem">Kode Voucher</h2>
+                    <div class="voucher-grid" id="promo-vouchers"></div>
+                </section>
+            </div>
+
+            <!-- ============ HADIAHKU ============ -->
+            <div class="view" id="view-hadiahku" hidden>
+                <section class="panel profile" aria-label="Profil">
+                    <div class="avatar" id="r-avatar">?</div>
+                    <div>
+                        <h2 id="r-name">Tamu</h2>
+                        <span class="sub">Level <b id="r-level">Rookie</b></span><br>
+                        <span class="pts" id="r-points">0</span> <span class="sub">poin</span>
+                    </div>
+                    <div class="bar" role="progressbar" aria-label="Progres level" aria-valuemin="0" aria-valuemax="100"
+                        aria-valuenow="0" id="r-barwrap"><i id="r-bar"></i></div>
+                    <p class="sub" id="r-next" style="grid-column:1/-1"></p>
+                </section>
+
+                <div class="reward-grid">
+                    <section class="panel" aria-labelledby="judul-ci">
+                        <h2 class="title" id="judul-ci">Absen Harian</h2>
+                        <div class="checkin-grid" id="checkin-grid"></div>
+                        <button class="btn btn-block" type="button" id="btn-checkin">Absen Hari Ini</button>
+                    </section>
+
+                    <section class="panel" aria-labelledby="judul-spin">
+                        <h2 class="title" id="judul-spin">Lucky Spin</h2>
+                        <div class="wheel-wrap">
+                            <div class="pointer" aria-hidden="true"></div>
+                            <canvas id="wheel" width="400" height="400" role="img" aria-label="Roda hadiah"></canvas>
+                        </div>
+                        <p class="center-text sub" id="spin-info" style="margin-bottom:.8rem"></p>
+                        <button class="btn btn-alt btn-block" type="button" id="btn-spin">Putar</button>
+                        <p class="center-text" id="spin-result" role="status"
+                            style="margin-top:.7rem;min-height:1.4em;color:var(--a3)"></p>
+                    </section>
+                </div>
+
+                <section class="panel" aria-labelledby="judul-tukar">
+                    <h2 class="title" id="judul-tukar" style="margin-bottom:.6rem">Tukar Poin</h2>
+                    <div id="redeem-list"></div>
+                </section>
+
+                <section class="panel" aria-labelledby="judul-vku">
+                    <h2 class="title" id="judul-vku" style="margin-bottom:1rem">Voucher Saya</h2>
+                    <div class="voucher-grid" id="my-vouchers"></div>
+                </section>
+            </div>
+
+            <footer class="foot">
+                <span class="demo-badge">MODE DEMO</span><br>
+                Situs ini simulasi: tidak ada pembayaran atau pengiriman item sungguhan. Harga, nominal, dan status
+                hanya contoh.
+            </footer>
+        </main>
+    </div>
+
+    <dialog id="dlg" aria-label="Dialog">
+        <div class="dlg" id="dlg-body"></div>
+    </dialog>
+    <div class="toast-wrap" id="toasts" role="status" aria-live="polite"></div>
+
+    <noscript>
+        <p style="position:relative;z-index:2;padding:1rem">Aktifkan JavaScript untuk menggunakan situs ini.</p>
+    </noscript>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
